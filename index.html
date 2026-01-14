@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting…</title>
+</head>
+<body>
+<script>
+(async function () {
+  const BASE =
+    "https://www.poetryfoundation.org/poetrymagazine/browse";
+
+  function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  while (true) {
+    const volume = rand(1, 193);
+    const issue  = rand(1, 4);
+    const page   = rand(5, 40);
+
+    const url = `${BASE}?volume=${volume}&issue=${issue}&page=${page}`;
+
+    try {
+      const resp = await fetch(url, { method: "HEAD" });
+      if (resp.ok) {
+        window.location.replace(url);
+        return;
+      }
+    } catch (e) {
+      // ignore network errors and retry
+    }
+  }
+})();
+</script>
+</body>
+</html>
