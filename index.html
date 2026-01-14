@@ -3,31 +3,21 @@
 <head>
   <meta charset="utf-8">
   <title>Redirecting…</title>
+  <script>
+    function rand(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    const volume = rand(1, 193);
+    const issue  = rand(1, 4);
+    const page   = rand(5, 40);
+
+    const url =
+      `https://www.poetryfoundation.org/poetrymagazine/browse` +
+      `?volume=${volume}&issue=${issue}&page=${page}`;
+
+    window.location.replace(url);
+  </script>
 </head>
-<body>
-<script>
-function rand(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function tryRedirect() {
-  const volume = rand(1, 193);
-  const issue  = rand(1, 4);
-  const page   = rand(5, 40);
-
-  const url =
-    `https://www.poetryfoundation.org/poetrymagazine/browse` +
-    `?volume=${volume}&issue=${issue}&page=${page}`;
-
-  const img = new Image();
-
-  img.onload = () => window.location.replace(url);
-  img.onerror = tryRedirect;
-
-  img.src = url;
-}
-
-tryRedirect();
-</script>
-</body>
+<body></body>
 </html>
