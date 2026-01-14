@@ -1,37 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <title>Redirecting…</title>
 </head>
 <body>
 <script>
-(async function () {
-  const BASE =
-    "https://www.poetryfoundation.org/poetrymagazine/browse";
+function rand(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 
-  function rand(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
+function tryRedirect() {
+  const volume = rand(1, 193);
+  const issue  = rand(1, 4);
+  const page   = rand(5, 40);
 
-  while (true) {
-    const volume = rand(1, 193);
-    const issue  = rand(1, 4);
-    const page   = rand(5, 40);
+  const url =
+    `https://www.poetryfoundation.org/poetrymagazine/browse` +
+    `?volume=${volume}&issue=${issue}&page=${page}`;
 
-    const url = `${BASE}?volume=${volume}&issue=${issue}&page=${page}`;
+  const img = new Image();
 
-    try {
-      const resp = await fetch(url, { method: "HEAD" });
-      if (resp.ok) {
-        window.location.replace(url);
-        return;
-      }
-    } catch (e) {
-      // ignore network errors and retry
-    }
-  }
-})();
+  img.onload = () => window.location.replace(url);
+  img.onerror = tryRedirect;
+
+  img.src = url;
+}
+
+tryRedirect();
 </script>
 </body>
 </html>
